@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'id.l16.laporanharian'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'id.l16.laporanharian2'
+        minSdk 29
+        targetSdk 34
+        versionCode 28
+        versionName '12.26.21'
+    }
+
+    signingConfigs {
+        l16 {
+            storeFile file('l16-release.jks')
+            storePassword 'l16-laporan'
+            keyAlias 'l16'
+            keyPassword 'l16-laporan'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.l16
+        }
+        release {
+            signingConfig signingConfigs.l16
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.12.0'
+}
